@@ -1,0 +1,14 @@
+# depslib dependency file v1.0
+1796554448 source:c:\praktikum stuta\tubes\tubes\mll.cpp
+	"MLL.h"
+	<iomanip>
+
+1796554724 c:\praktikum stuta\tubes\tubes\mll.h
+	<iostream>
+	<string>
+	<cstddef>
+
+1796553441 source:c:\praktikum stuta\tubes\tubes\main.cpp
+	"MLL.h"
+	<cstdlib>
+
