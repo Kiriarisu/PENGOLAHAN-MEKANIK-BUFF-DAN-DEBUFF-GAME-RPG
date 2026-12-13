@@ -31,7 +31,7 @@ int bacaInt(const string &prompt, int minVal) {
     }
 }
 
-/*==========MENU===============
+/* ==========MENU=============== */
 
 /* Spesifikasi: a. Insert Parent */
 
@@ -91,6 +91,49 @@ void menuInsertRelation(const listParent &LP, const listChild &LC, listRelasi &L
     }
 }
 
+/* Spesifikasi: d. Delete Parent */
+
+void menuDeleteParent(listParent &LP, listRelasi &LR) {
+    addressParent P = findParent(LP, bacaTeks("ID Unit yang dihapus : "));
+    if (P == NULL) {
+        cout << "Gagal: unit tidak ditemukan.\n";
+        return;
+    }
+    string nama = P->info.nama;
+    if (deleteParent(LP, LR, P)) {
+        cout << "Unit " << nama << " berhasil dihapus beserta seluruh relasinya.\n";
+    }
+}
+
+/* Spesifikasi: e. Delete Child */
+
+void menuDeleteChild(listChild &LC, listRelasi &LR) {
+    addressChild C = findChild(LC, bacaTeks("ID Efek yang dihapus : "));
+    if (C == NULL) {
+        cout << "Gagal: efek tidak ditemukan.\n";
+        return;
+    }
+    string nama = C->info.namaEfek;
+    if (deleteChild(LC, LR, C)) {
+        cout << "Efek " << nama << " berhasil dihapus beserta seluruh relasinya.\n";
+    }
+}
+
+/* Spesifikasi: f. Delete Relation */
+
+void menuDeleteRelation(const listParent &LP, const listChild &LC, listRelasi &LR) {
+    addressParent P = findParent(LP, bacaTeks("ID Unit : "));
+    if (P == NULL) { cout << "Gagal: unit tidak ditemukan.\n"; return; }
+    addressChild C = findChild(LC, bacaTeks("ID Efek : "));
+    if (C == NULL) { cout << "Gagal: efek tidak ditemukan.\n"; return; }
+    if (deleteRelation(LR, P, C)) {
+        cout << C->info.namaEfek << " berhasil dilepas dari " << P->info.nama << ".\n";
+    } else {
+        cout << "Gagal: " << P->info.nama << " tidak sedang terkena "
+             << C->info.namaEfek << ".\n";
+    }
+}
+
 /* Spesifikasi: g. Find Parent*/
 
 void menuFindParent(const listParent &LP) {
@@ -124,6 +167,31 @@ void menuFindRelation(const listParent &LP, const listChild &LC, const listRelas
     }
 }
 
+/* Spesifikasi: l. Show Child dari Parent Tertentu */
+
+void menuShowChildOfParent(const listParent &LP, const listRelasi &LR) {
+    addressParent P = findParent(LP, bacaTeks("ID Unit : "));
+    if (P == NULL) { cout << "Unit tidak ditemukan.\n"; return; }
+    showChildOfParent(LR, P);
+}
+
+/* Spesifikasi: m. Show Parent dari Child Tertentu */
+
+void menuShowParentOfChild(const listChild &LC, const listRelasi &LR) {
+    addressChild C = findChild(LC, bacaTeks("ID Efek : "));
+    if (C == NULL) { cout << "Efek tidak ditemukan.\n"; return; }
+    showParentOfChild(LR, C);
+}
+
+/* Spesifikasi: p. Count Child dari Parent Tertentu */
+
+void menuCountChildOfParent(const listParent &LP, const listRelasi &LR) {
+    addressParent P = findParent(LP, bacaTeks("ID Unit : "));
+    if (P == NULL) { cout << "Unit tidak ditemukan.\n"; return; }
+    cout << "Unit " << P->info.nama << " sedang terkena "
+         << countChildOfParent(LR, P) << " efek.\n";
+}
+
 /* Fungsi  : tampilMenu */
 
 void tampilMenu() {
@@ -131,11 +199,19 @@ void tampilMenu() {
          << "1. Insert Parent (Unit)\n"
          << "2. Insert Child (Efek)\n"
          << "3. Insert Relation (Terapkan Efek ke Unit)\n"
-         << "4. Find Parent\n"
-         << "5. Find Child\n"
-         << "6. Find Relation\n"
-         << "7. Show All Parent\n"
-         << "8. Show All Child\n"
+         << "4. Delete Parent\n"
+         << "5. Delete Child\n"
+         << "6. Delete Relation (Lepas Efek dari Unit)\n"
+         << "7. Find Parent\n"
+         << "8. Find Child\n"
+         << "9. Find Relation\n"
+         << "10. Show All Parent\n"
+         << "11. Show All Child\n"
+         << "12. Show Child dari Parent Tertentu\n"
+         << "13. Show Parent dari Child Tertentu\n"
+         << "14. Show Setiap Parent beserta Child\n"
+         << "15. Show Setiap Child beserta Parent\n"
+         << "16. Count Child dari Parent Tertentu\n"
          << "0. Keluar\n";
 }
 
@@ -157,12 +233,20 @@ int main() {
             case 1: menuInsertParent(LP); break;
             case 2: menuInsertChild(LC); break;
             case 3: menuInsertRelation(LP, LC, LR); break;
-            case 4: menuFindParent(LP); break;
-            case 5: menuFindChild(LC); break;
-            case 6: menuFindRelation(LP, LC, LR); break;
-            case 7: showAllParent(LP); break;
-            case 8: showAllChild(LC); break;
-            case 0: cout << "Program selesai (Progress 1 - 40%).\n"; break;
+            case 4: menuDeleteParent(LP, LR); break;
+            case 5: menuDeleteChild(LC, LR); break;
+            case 6: menuDeleteRelation(LP, LC, LR); break;
+            case 7: menuFindParent(LP); break;
+            case 8: menuFindChild(LC); break;
+            case 9: menuFindRelation(LP, LC, LR); break;
+            case 10: showAllParent(LP); break;
+            case 11: showAllChild(LC); break;
+            case 12: menuShowChildOfParent(LP, LR); break;
+            case 13: menuShowParentOfChild(LC, LR); break;
+            case 14: showAllParentWithChild(LP, LR); break;
+            case 15: showAllChildWithParent(LC, LR); break;
+            case 16: menuCountChildOfParent(LP, LR); break;
+            case 0: cout << "Program selesai (Progress 2 - 80%).\n"; break;
             default: cout << "Menu tidak tersedia.\n";
         }
     } while (pilihan != 0);

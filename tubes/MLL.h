@@ -76,6 +76,11 @@ void insertParent(listParent &LP, addressParent p);
 void insertChild(listChild &LC, addressChild c);
 bool insertRelation(listRelasi &LR, addressParent P, addressChild C, int durasi);
 
+// ---DELETE---
+bool deleteParent(listParent &LP, listRelasi &LR, addressParent P);
+bool deleteChild(listChild &LC, listRelasi &LR, addressChild C);
+bool deleteRelation(listRelasi &LR, addressParent P, addressChild C);
+
 // ---FIND---
 addressParent findParent(const listParent &LP, const string &idUnit);
 addressChild findChild(const listChild &LC, const string &idEfek);
@@ -84,8 +89,15 @@ addressRelasi findRelation(const listRelasi &LR, addressParent P, addressChild C
 // ---SHOW---
 void showAllParent(const listParent &LP);
 void showAllChild(const listChild &LC);
+void showChildOfParent(const listRelasi &LR, addressParent P);
+void showParentOfChild(const listRelasi &LR, addressChild C);
+void showAllParentWithChild(const listParent &LP, const listRelasi &LR);
+void showAllChildWithParent(const listChild &LC, const listRelasi &LR);
 void showInfoParent(addressParent p);
 void showInfoChild(addressChild c);
+
+// ---COUNT---
+int countChildOfParent(const listRelasi &LR, addressParent P);
 
 // ---DEALOKASI---
 void dealokasi(listParent &LP, listChild &LC, listRelasi &LR);
