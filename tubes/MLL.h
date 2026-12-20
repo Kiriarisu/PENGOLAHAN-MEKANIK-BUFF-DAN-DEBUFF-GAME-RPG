@@ -98,6 +98,13 @@ void showInfoChild(addressChild c);
 
 // ---COUNT---
 int countChildOfParent(const listRelasi &LR, addressParent P);
+int countParentOfChild(const listRelasi &LR, addressChild C);
+int countChildWithoutParent(const listChild &LC, const listRelasi &LR);
+int countParentWithoutChild(const listParent &LP, const listRelasi &LR);
+
+// ---EDIT---
+bool editChildOfParent(listRelasi &LR, addressParent P, addressChild Cold, addressChild Cnew);
+bool editParentOfChild(listRelasi &LR, addressChild C, addressParent Pold, addressParent Pnew);
 
 // ---DEALOKASI---
 void dealokasi(listParent &LP, listChild &LC, listRelasi &LR);

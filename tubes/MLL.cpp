@@ -362,6 +362,63 @@ int countChildOfParent(const listRelasi &LR, addressParent P) {
     return jumlah;
 }
 
+/* Spesifikasi: q. Count Parent dari Child Tertentu */
+int countParentOfChild(const listRelasi &LR, addressChild C) {
+    int jumlah = 0;
+    for (addressRelasi r = LR.first; r != NULL; r = r->next) {
+        if (r->nextChild == C) jumlah++;
+    }
+    return jumlah;
+}
+
+/* Spesifikasi: r. Count Child yang Tidak Memiliki Parent */
+int countChildWithoutParent(const listChild &LC, const listRelasi &LR) {
+    int jumlah = 0;
+    for (addressChild c = LC.first; c != NULL; c = c->next) {
+        bool punyaParent = false;
+        for (addressRelasi r = LR.first; r != NULL && !punyaParent; r = r->next) {
+            if (r->nextChild == c) punyaParent = true;
+        }
+        if (!punyaParent) jumlah++;
+    }
+    return jumlah;
+}
+
+/* Spesifikasi: s. Count Parent yang Tidak Memiliki Child */
+int countParentWithoutChild(const listParent &LP, const listRelasi &LR) {
+    int jumlah = 0;
+    for (addressParent p = LP.first; p != NULL; p = p->next) {
+        bool punyaChild = false;
+        for (addressRelasi r = LR.first; r != NULL && !punyaChild; r = r->next) {
+            if (r->nextParent == p) punyaChild = true;
+        }
+        if (!punyaChild) jumlah++;
+    }
+    return jumlah;
+}
+
+/* ==========EDIT=========== */
+
+/* Spesifikasi: t. Edit Relation (mengganti Child dari Parent tertentu) */
+
+bool editChildOfParent(listRelasi &LR, addressParent P, addressChild Cold, addressChild Cnew) {
+    addressRelasi r = findRelation(LR, P, Cold);
+    if (r == NULL) return false;                        // relasi lama tidak ada
+    if (findRelation(LR, P, Cnew) != NULL) return false;  // relasi baru sudah ada
+    r->nextChild = Cnew;
+    return true;
+}
+
+/* Spesifikasi: t. Edit Relation (mengganti Parent dari Child tertentu) */
+
+bool editParentOfChild(listRelasi &LR, addressChild C, addressParent Pold, addressParent Pnew) {
+    addressRelasi r = findRelation(LR, Pold, C);
+    if (r == NULL) return false;                        // relasi lama tidak ada
+    if (findRelation(LR, Pnew, C) != NULL) return false;  // relasi baru sudah ada
+    r->nextParent = Pnew;
+    return true;
+}
+
 /* ============DEALOKASI================ */
 
 /* Fungsi  : dealokasi */

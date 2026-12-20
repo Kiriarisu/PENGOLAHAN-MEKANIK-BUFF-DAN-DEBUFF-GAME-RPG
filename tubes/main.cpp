@@ -192,6 +192,92 @@ void menuCountChildOfParent(const listParent &LP, const listRelasi &LR) {
          << countChildOfParent(LR, P) << " efek.\n";
 }
 
+/* Spesifikasi: q. Count Parent dari Child Tertentu */
+
+void menuCountParentOfChild(const listChild &LC, const listRelasi &LR) {
+    addressChild C = findChild(LC, bacaTeks("ID Efek : "));
+    if (C == NULL) { cout << "Efek tidak ditemukan.\n"; return; }
+    cout << "Efek " << C->info.namaEfek << " sedang menempel pada "
+         << countParentOfChild(LR, C) << " unit.\n";
+}
+
+/* Spesifikasi: r. Count Child yang Tidak Memiliki Parent */
+
+void menuCountChildWithoutParent(const listChild &LC, const listRelasi &LR) {
+    cout << "Jumlah efek yang belum diterapkan pada unit mana pun : "
+         << countChildWithoutParent(LC, LR) << "\n";
+}
+
+/* Spesifikasi: s. Count Parent yang Tidak Memiliki Child */
+
+void menuCountParentWithoutChild(const listParent &LP, const listRelasi &LR) {
+    cout << "Jumlah unit yang tidak sedang terkena efek apa pun : "
+         << countParentWithoutChild(LP, LR) << "\n";
+}
+
+/* Spesifikasi: t. Edit Relation (mengganti Child dari Parent tertentu) */
+
+void menuEditChildOfParent(const listParent &LP, const listChild &LC, listRelasi &LR) {
+    addressParent P = findParent(LP, bacaTeks("ID Unit      : "));
+    if (P == NULL) { cout << "Gagal: unit tidak ditemukan.\n"; return; }
+    addressChild Cold = findChild(LC, bacaTeks("ID Efek lama : "));
+    if (Cold == NULL) { cout << "Gagal: efek lama tidak ditemukan.\n"; return; }
+    if (findRelation(LR, P, Cold) == NULL) {
+        cout << "Gagal: " << P->info.nama << " tidak sedang terkena "
+             << Cold->info.namaEfek << ".\n";
+        return;
+    }
+    addressChild Cnew = findChild(LC, bacaTeks("ID Efek baru : "));
+    if (Cnew == NULL) { cout << "Gagal: efek baru tidak ditemukan.\n"; return; }
+    if (Cnew == Cold) { cout << "Gagal: efek baru sama dengan efek lama.\n"; return; }
+    if (findRelation(LR, P, Cnew) != NULL) {
+        cout << "Gagal: " << P->info.nama << " sudah terkena "
+             << Cnew->info.namaEfek << ".\n";
+        return;
+    }
+    if (editChildOfParent(LR, P, Cold, Cnew)) {
+        cout << "Efek " << Cold->info.namaEfek << " pada " << P->info.nama
+             << " berhasil diganti menjadi " << Cnew->info.namaEfek << ".\n";
+    }
+}
+
+/* Spesifikasi: t. Edit Relation (mengganti Parent dari Child tertentu) */
+
+void menuEditParentOfChild(const listParent &LP, const listChild &LC, listRelasi &LR) {
+    addressChild C = findChild(LC, bacaTeks("ID Efek      : "));
+    if (C == NULL) { cout << "Gagal: efek tidak ditemukan.\n"; return; }
+    addressParent Pold = findParent(LP, bacaTeks("ID Unit lama : "));
+    if (Pold == NULL) { cout << "Gagal: unit lama tidak ditemukan.\n"; return; }
+    if (findRelation(LR, Pold, C) == NULL) {
+        cout << "Gagal: " << Pold->info.nama << " tidak sedang terkena "
+             << C->info.namaEfek << ".\n";
+        return;
+    }
+    addressParent Pnew = findParent(LP, bacaTeks("ID Unit baru : "));
+    if (Pnew == NULL) { cout << "Gagal: unit baru tidak ditemukan.\n"; return; }
+    if (Pnew == Pold) { cout << "Gagal: unit baru sama dengan unit lama.\n"; return; }
+    if (findRelation(LR, Pnew, C) != NULL) {
+        cout << "Gagal: " << Pnew->info.nama << " sudah terkena "
+             << C->info.namaEfek << ".\n";
+        return;
+    }
+    if (editParentOfChild(LR, C, Pold, Pnew)) {
+        cout << "Efek " << C->info.namaEfek << " dipindahkan dari " << Pold->info.nama
+             << " ke " << Pnew->info.nama << ".\n";
+    }
+}
+
+/* Spesifikasi: t. Edit Relation */
+
+void menuEditRelation(const listParent &LP, const listChild &LC, listRelasi &LR) {
+    cout << "1. Ganti Child dari Parent Tertentu\n"
+         << "2. Ganti Parent dari Child Tertentu\n";
+    int pilih = bacaInt("Pilih : ", 1);
+    if (pilih == 1) menuEditChildOfParent(LP, LC, LR);
+    else if (pilih == 2) menuEditParentOfChild(LP, LC, LR);
+    else cout << "Pilihan tidak tersedia.\n";
+}
+
 /* Fungsi  : tampilMenu */
 
 void tampilMenu() {
@@ -212,6 +298,10 @@ void tampilMenu() {
          << "14. Show Setiap Parent beserta Child\n"
          << "15. Show Setiap Child beserta Parent\n"
          << "16. Count Child dari Parent Tertentu\n"
+         << "17. Count Parent dari Child Tertentu\n"
+         << "18. Count Child yang Tidak Memiliki Parent\n"
+         << "19. Count Parent yang Tidak Memiliki Child\n"
+         << "20. Edit Relation (Ganti Efek / Ganti Unit)\n"
          << "0. Keluar\n";
 }
 
@@ -246,7 +336,11 @@ int main() {
             case 14: showAllParentWithChild(LP, LR); break;
             case 15: showAllChildWithParent(LC, LR); break;
             case 16: menuCountChildOfParent(LP, LR); break;
-            case 0: cout << "Program selesai (Progress 2 - 80%).\n"; break;
+            case 17: menuCountParentOfChild(LC, LR); break;
+            case 18: menuCountChildWithoutParent(LC, LR); break;
+            case 19: menuCountParentWithoutChild(LP, LR); break;
+            case 20: menuEditRelation(LP, LC, LR); break;
+            case 0: cout << "Program selesai (Progress 3 - 100%).\n"; break;
             default: cout << "Menu tidak tersedia.\n";
         }
     } while (pilihan != 0);
