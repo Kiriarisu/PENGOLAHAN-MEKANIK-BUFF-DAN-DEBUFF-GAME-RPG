@@ -1,4 +1,4 @@
- #include "MLL.h"
+#include "MLL.h"
 #include <iomanip>
 
 /* ==========PEMBENTUKAN LIST DAN ELEMEN================== */
@@ -351,7 +351,7 @@ void showAllChildWithParent(const listChild &LC, const listRelasi &LR) {
     }
 }
 
-/* ======COUNT==== */
+/* ==========COUNT=========== */
 
 /* Spesifikasi: p. Count Child dari Parent Tertentu */
 int countChildOfParent(const listRelasi &LR, addressParent P) {
@@ -397,7 +397,7 @@ int countParentWithoutChild(const listParent &LP, const listRelasi &LR) {
     return jumlah;
 }
 
-/* ======EDIT====*/
+/* ==========EDIT=========== */
 
 /* Spesifikasi: t. Edit Relation (mengganti Child dari Parent tertentu) */
 
@@ -419,7 +419,7 @@ bool editParentOfChild(listRelasi &LR, addressChild C, addressParent Pold, addre
     return true;
 }
 
-/* =====DEALOKASI=======*/
+/* ============DEALOKASI================ */
 
 /* Fungsi  : dealokasi */
 
