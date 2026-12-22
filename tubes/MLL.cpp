@@ -397,7 +397,7 @@ int countParentWithoutChild(const listParent &LP, const listRelasi &LR) {
     return jumlah;
 }
 
-/* ==========EDIT=========== */
+/* ======EDIT====*/
 
 /* Spesifikasi: t. Edit Relation (mengganti Child dari Parent tertentu) */
 
@@ -419,7 +419,7 @@ bool editParentOfChild(listRelasi &LR, addressChild C, addressParent Pold, addre
     return true;
 }
 
-/* ============DEALOKASI================ */
+/* =====DEALOKASI=======*/
 
 /* Fungsi  : dealokasi */
 
